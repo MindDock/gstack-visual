@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gstack Visual — AI Team Orchestrator</title>
+  <meta name="description" content="Visualize gstack's AI team: CEO, Designer, Eng Manager, QA, Release Manager, Doc Engineer working together on your requirements." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="three-canvas"></canvas>
+
+  <!-- Header -->
+  <header id="app-header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">gstack<span class="logo-sub">Visual</span></span>
+      </div>
+    </div>
+    <div class="header-center">
+      <div id="pipeline-status" class="status-idle">
+        <span class="status-dot"></span>
+        <span class="status-text">等待输入需求 / Ready</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <select id="provider-select">
+        <option value="ftr">🔄 Free Token Router</option>
+        <option value="kimi">🌙 Kimi CN</option>
+        <option value="claude">🤖 Claude</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Input Panel -->
+  <div id="input-panel">
+    <div class="input-glass">
+      <h2>🚀 输入你的需求 / Describe Your Idea</h2>
+      <p class="input-hint">描述你想构建的产品或功能，AI 团队将为你完成从构思到交付的全流程</p>
+      <textarea id="requirement-input" placeholder="例如：我想做一个日历助手应用，帮我管理多个 Google 日历...&#10;&#10;Example: I want to build a calendar assistant app that manages multiple Google calendars..."></textarea>
+      <div class="input-actions">
+        <button id="submit-btn" class="btn-primary">
+          <span class="btn-icon">▶</span>
+          <span>启动 Sprint / Start Sprint</span>
+        </button>
+        <button id="reset-btn" class="btn-secondary" style="display:none;">
+          <span class="btn-icon">↻</span>
+          <span>重置 / Reset</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Role Progress Bar -->
+  <div id="progress-bar">
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="progress-roles" id="progress-roles"></div>
+  </div>
+
+  <!-- Output Panel -->
+  <div id="output-panel" class="panel-hidden">
+    <div class="output-glass">
+      <div class="output-header">
+        <h3 id="output-role-name">CEO Review</h3>
+        <div class="output-tabs" id="output-tabs"></div>
+        <button id="output-close" class="btn-icon-only">✕</button>
+      </div>
+      <div class="output-content" id="output-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

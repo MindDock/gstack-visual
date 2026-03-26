@@ -1,0 +1,23 @@
+{
+  "name": "gstack-visual",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Three.js visual frontend for gstack AI team workflow",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"node server/index.js\"",
+    "dev:frontend": "vite",
+    "dev:server": "node server/index.js",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "concurrently": "^9.1.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "marked": "^15.0.0",
+    "three": "^0.170.0",
+    "three-stdlib": "^2.36.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
